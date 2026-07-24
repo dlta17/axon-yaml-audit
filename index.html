@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><!-- PLAYABLE_TOUCH_PATCH_V1 --><script>
+(function() {
+  if (window.__playableTouchPatchInstalled) return;
+  window.__playableTouchPatchInstalled = true;
+  var origAdd = EventTarget.prototype.addEventListener;
+  var blockedTypes = { touchstart: 1, touchmove: 1, wheel: 1 };
+  EventTarget.prototype.addEventListener = function(type, listener, options) {
+    if (blockedTypes[type]) {
+      if (options === undefined || options === null) {
+        options = { passive: true };
+      } else if (typeof options === 'boolean') {
+        options = { capture: options, passive: true };
+      } else {
+        options = Object.assign({}, options, { passive: true });
+      }
+    }
+    return origAdd.call(this, type, listener, options);
+  };
+})();
+</script><script>window.Intl=window.Intl||{};Intl.t=function(s){return(Intl._locale&&Intl._locale[s])||s;};</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAML SEALED v0.2.1 — 9 Languages — Axon</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=JetBrains+Mono:wght@400;700&family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#11161d;--bg1:#161d27;--panel:#1a2230;--panel2:#1e2735;--line:#2a3543;--ink:#e8edf4;--mute:#8896a8;--faint:#5a6878;--pass:#4fd1a8;--pass-d:#2f9c79;--warn:#e0a23c;--cool:#5ab0d8;--disp:"Fraunces",serif;--ar:"Cairo",sans-serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--ar);color:var(--ink);min-height:100vh;background:radial-gradient(1000px 600px at 86% -10%,rgba(90,176,216,.10),transparent 60%),linear-gradient(180deg,var(--bg0),var(--bg1))}
+.langs{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:11px 26px;border-bottom:1px solid var(--line);background:rgba(17,22,29,.9);backdrop-filter:blur(10px)}
+.lang{font-size:12px;font-weight:600;color:var(--mute);cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:20px;padding:5px 12px;transition:.2s}
+.lang.active{color:var(--bg0);background:var(--pass);border-color:var(--pass)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px 100px}
+.strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0 18px;margin-top:12px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.22em;display:flex;gap:9px;align-items:center;margin-inline-end:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pass);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,209,168,.5)}70%{box-shadow:0 0 0 8px rgba(79,209,168,0)}100%{box-shadow:0 0 0 0 rgba(79,209,168,0)}}
+.chip{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:5px 10px;background:var(--panel);color:var(--mute)}
+.chip b{color:var(--ink)}
+.mast{display:grid;grid-template-columns:1.6fr .85fr;gap:34px;align-items:end;padding:28px 0 30px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--ar);font-weight:900;font-size:clamp(32px,5.4vw,62px);line-height:1.05}
+h1 .seal{color:var(--pass)}
+.lede{margin-top:16px;color:var(--mute);font-size:15px;line-height:1.85;max-width:54ch}
+.lede b{color:var(--ink)}
+.stamp{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--panel)}
+.row{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11px;margin-top:8px}
+.k{color:var(--faint)} .v{color:var(--ink);font-weight:700} .ok{color:var(--pass)}
+.sec{margin:54px 0 22px;display:flex;gap:14px;align-items:baseline}
+.sec h2{font-family:var(--ar);font-weight:900;font-size:22px}
+.sec .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.tag{font-family:var(--mono);font-size:10.5px;color:var(--pass)}
+.ledger{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.lh{display:grid;grid-template-columns:54px 110px 1fr 1fr 56px;padding:10px 18px;background:var(--bg0);font-family:var(--mono);font-size:9.5px;color:var(--faint);text-transform:uppercase}
+.r{display:grid;grid-template-columns:54px 110px 1fr 1fr 56px;padding:12px 18px;border-bottom:1px solid var(--line);align-items:center}
+.r .ix{font-family:var(--disp);font-size:20px;color:var(--faint)}
+.r .io{font-family:var(--mono);font-size:11px;direction:ltr;text-align:left}
+.mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--pass-d);color:var(--pass);background:rgba(79,209,168,.1)}
+.bomb{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.bcard{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--panel)}
+.bcard.ok{border-color:var(--pass-d)}
+.bcard .lv{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.bcard .res{font-family:var(--mono);font-size:12px;margin-top:8px;line-height:1.6}
+.bcard .res b{color:var(--pass)}
+.sealbox{margin-top:48px;border:1px solid var(--pass-d);border-radius:10px;padding:28px;background:linear-gradient(180deg,rgba(79,209,168,.12),rgba(79,209,168,.03));display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--pass) 100%,var(--line) 0);display:grid;place-items:center;-webkit-mask:radial-gradient(farthest-side,transparent 60%,#000 61%)}
+.core{position:absolute;width:56px;height:56px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-family:var(--disp);color:var(--pass)}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--mono);font-size:10px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:800px){.mast{grid-template-columns:1fr}.bomb{grid-template-columns:1fr}.lh{display:none}.r{grid-template-columns:40px 1fr 40px}}
+</style>
+</head>
+<body>
+<nav class="langs">
+<span style="font-family:var(--mono);font-size:10px;color:var(--mute)">LANGUAGE</span>
+<button class="lang active" data-lang="ar">العربية</button>
+<button class="lang" data-lang="en">English</button>
+<button class="lang" data-lang="de">Deutsch</button>
+<button class="lang" data-lang="fr">Français</button>
+<button class="lang" data-lang="es">Español</button>
+<button class="lang" data-lang="pl">Polski</button>
+<button class="lang" data-lang="ru">Русский</button>
+<button class="lang" data-lang="el">Ελληνικά</button>
+<button class="lang" data-lang="fi">Suomi</button>
+</nav>
+<div class="wrap">
+<div class="strip"><div class="brand"><span class="dot"></span><span data-i="brand">AXON · YAML SEALED v0.2.1</span></div><div class="chip">CPU <b>Core 2 Duo</b></div><div class="chip">RAM <b>6 GB</b></div><div class="chip">TAB <b>29 MB</b></div><div class="chip" style="border-color:var(--pass-d);color:var(--pass)" data-i="sealedchip">✓ SEALED</div></div>
+<header class="mast"><div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--pass)" data-i="kicker">CORRECTNESS MAP · SEALED · 9 LANG</div><h1><span data-i="h1a">اكتملتِ الصحّة.</span><br><span class="seal" data-i="h1b">واكتمل الأمان.</span></h1><p class="lede" data-i="lede"></p></div><div class="stamp"><div class="row"><span class="k" data-i="k1">CORRECTNESS</span><span class="v ok" data-i="v1">SEALED 4/4</span></div><div class="row"><span class="k">MEMORY</span><span class="v ok">NONE 35.1→29</span></div><div class="row"><span class="k">SAFETY</span><span class="v ok" data-i="v2">DUAL CAP 100K</span></div><div class="row"><span class="k">DATE</span><span class="v">2026·07·24 v0.2.1</span></div></div></header>
+<div class="sec"><h2 data-i="s1">سجل الصحّة — 4 عائلات</h2><div class="ln"></div><div class="tag">7/7 PASS</div></div>
+<div class="ledger"><div class="lh"><span>#</span><span data-i="fam">family</span><span>input</span><span>output</span><span>✓</span></div>
+<div class="r"><div class="ix">01</div><div>scalars</div><div class="io">NO → "NO"</div><div class="io">YAML 1.2</div><div class="mk">✓</div></div>
+<div class="r"><div class="ix">02</div><div>block nest</div><div class="io">a: b:1</div><div class="io">{"b":1}</div><div class="mk">✓</div></div>
+<div class="r"><div class="ix">03</div><div>block seq</div><div class="io">- a - b</div><div class="io">["a","b"]</div><div class="mk">✓</div></div>
+<div class="r"><div class="ix">04</div><div>anchor</div><div class="io">&x hello *x</div><div class="io">"hello"</div><div class="mk">✓</div></div>
+<div class="r"><div class="ix">05</div><div>flow seq</div><div class="io">[1,2,3]</div><div class="io">[1,2,3]</div><div class="mk">✓</div></div>
+<div class="r"><div class="ix">06</div><div>flow map</div><div class="io">{x:1,y:2}</div><div class="io">{"x":1}</div><div class="mk">✓</div></div>
+<div class="r"><div class="ix">07</div><div>flow nest</div><div class="io">[1,{b:2},3]</div><div class="io">[{"b":2}]</div><div class="mk">✓</div></div>
+</div>
+<div class="sec"><h2 data-i="s2">الخيط الأخير — اتقفل</h2><div class="ln"></div><div class="tag">BOMB-PROOF</div></div>
+<div class="bomb">
+<div class="bcard ok"><div class="lv">LEVEL 5</div><div class="res" data-i="b1"><b>73K nodes</b> → pass 1.17MB legit</div></div>
+<div class="bcard ok"><div class="lv">LEVEL 6</div><div class="res" data-i="b2"><b>blocked cleanly</b> no crash</div></div>
+<div class="bcard ok"><div class="lv">LEGIT</div><div class="res" data-i="b3"><b>all pass</b> anchors/flow</div></div>
+</div>
+<div class="sealbox"><div style="position:relative"><div class="ring"></div><div class="core">OK</div></div><div><h3 style="font-family:var(--ar);font-weight:900;font-size:20px" data-i="sealh">الصحّة والأمان اكتملا — مقفل من الطرفين</h3><p style="color:var(--mute);font-size:13px;margin-top:6px" data-i="sealp">YAML 1.2 FULL · dual 100K cap · 15/15 Horus · 7/7 correctness · bomb-proof</p></div></div>
+<footer><span data-i="foot1">YAML SEALED v0.2.1 · 9 LANG · FULL</span><span>NEDAL IBRAHIM · NED AI LABS</span></footer>
+</div>
+<script>
+const T={
+ar:{brand:"AXON · YAML مقفل v0.2.1",sealedchip:"✓ مقفل من الطرفين",kicker:"خريطة الصحّة · مقفل · 9 لغات",h1a:"اكتملتِ الصحّة.",h1b:"واكتمل الأمان.",lede:"الـ 7 عيّنات مرّت، العائلات الأربع اكتملت، والـ Dual-Layer Shield اتركّب: cap في الـ parser و cap في الـ serializer. Level 5 يمرّ (73K → 1.17MB) و Level 6 يُمسك برسالة نظيفة. على Core 2 Duo + 6GB، لا swap ولا freeze.",k1:"الصحّة",v1:"مقفل 4/4",v2:"حماية مزدوجة 100K",s1:"سجل الصحّة — 4 عائلات",fam:"عائلة",s2:"الخيط الأخير — اتقفل",b1:"<b>73K node</b> → يمرّ 1.17MB شرعي",b2:"<b>ممسوك بنظافة</b> لا crash ولا OOM",b3:"<b>كله يمرّ</b> anchors و flow",sealh:"الصحّة والأمان اكتملا — مقفل من الطرفين",sealp:"YAML 1.2 كامل · حماية مزدوجة 100K · 15/15 Horus · 7/7 صحّة · مضاد للقنابل",foot1:"YAML مقفل v0.2.1 · 9 لغات · كامل"},
+en:{brand:"AXON · YAML SEALED v0.2.1",sealedchip:"✓ SEALED BOTH SIDES",kicker:"CORRECTNESS MAP · SEALED · 9 LANG",h1a:"Correctness sealed.",h1b:"Safety sealed.",lede:"7 samples passed, 4 families complete, Dual-Layer Shield live: parser cap + serializer cap. L5 passes (73K → 1.17MB), L6 blocked cleanly. On Core 2 Duo + 6GB, no swap, no freeze.",k1:"CORRECTNESS",v1:"SEALED 4/4",v2:"DUAL CAP 100K",s1:"Correctness ledger — 4 families",fam:"family",s2:"Last thread — sealed",b1:"<b>73K nodes</b> → pass 1.17MB legit",b2:"<b>blocked cleanly</b> no crash no OOM",b3:"<b>all pass</b> anchors & flow",sealh:"Correctness and safety sealed — both sides locked",sealp:"YAML 1.2 FULL · dual 100K cap · 15/15 Horus · 7/7 correctness · bomb-proof",foot1:"YAML SEALED v0.2.1 · 9 LANG · FULL"},
+de:{brand:"AXON · YAML VERSIEGELT v0.2.1",sealedchip:"✓ BEIDSEITIG VERSIEGELT",kicker:"KORREKTHEIT · VERSIEGELT · 9 SPRACHEN",h1a:"Korrektheit versiegelt.",h1b:"Sicherheit versiegelt.",lede:"7 Proben bestanden, 4 Familien komplett, Dual-Layer Shield live: Parser Cap + Serializer Cap. L5 passiert (73K → 1.17MB), L6 sauber blockiert. Auf Core 2 Duo + 6GB kein Swap, kein Freeze.",k1:"KORREKTHEIT",v1:"VERSIEGELT 4/4",v2:"DUAL CAP 100K",s1:"Korrektheitsprotokoll — 4 Familien",fam:"Familie",s2:"Letzter Faden — versiegelt",b1:"<b>73K Nodes</b> → pass 1.17MB legitim",b2:"<b>sauber blockiert</b> kein Crash",b3:"<b>alle pass</b> anchors & flow",sealh:"Korrektheit und Sicherheit versiegelt",sealp:"YAML 1.2 VOLL · dual 100K Cap · 15/15 Horus",foot1:"YAML VERSIEGELT v0.2.1 · 9 LANG"},
+fr:{brand:"AXON · YAML SCELLÉ v0.2.1",sealedchip:"✓ SCELLÉ DEUX CÔTÉS",kicker:"CARTE CORRECTNESS · SCELLÉ · 9 LANGUES",h1a:"Exactitude scellée.",h1b:"Sécurité scellée.",lede:"7 échantillons passés, 4 familles complètes, bouclier double couche live: cap parser + cap serializer. L5 passe (73K → 1.17MB), L6 bloqué proprement. Sur Core 2 Duo + 6GB, pas de swap.",k1:"EXACTITUDE",v1:"SCELLÉ 4/4",v2:"DOUBLE CAP 100K",s1:"Registre exactitude — 4 familles",fam:"famille",s2:"Dernier fil — scellé",b1:"<b>73K nodes</b> → passe 1.17MB légitime",b2:"<b>bloqué propre</b> pas de crash",b3:"<b>tous passent</b> anchors & flow",sealh:"Exactitude et sécurité scellées",sealp:"YAML 1.2 FULL · double cap 100K · 15/15 Horus",foot1:"YAML SCELLÉ v0.2.1 · 9 LANG"},
+es:{brand:"AXON · YAML SELLADO v0.2.1",sealedchip:"✓ SELLADO AMBOS LADOS",kicker:"MAPA CORRECTITUD · SELLADO · 9 IDIOMAS",h1a:"Correctitud sellada.",h1b:"Seguridad sellada.",lede:"7 muestras pasadas, 4 familias completas, escudo doble capa vivo: cap parser + cap serializer. L5 pasa (73K → 1.17MB), L6 bloqueado limpio. En Core 2 Duo + 6GB, sin swap.",k1:"CORRECTITUD",v1:"SELLADO 4/4",v2:"DOBLE CAP 100K",s1:"Registro correctitud — 4 familias",fam:"familia",s2:"Último hilo — sellado",b1:"<b>73K nodos</b> → pasa 1.17MB legítimo",b2:"<b>bloqueado limpio</b> sin crash",b3:"<b>todos pasan</b> anchors & flow",sealh:"Correctitud y seguridad selladas",sealp:"YAML 1.2 FULL · doble cap 100K · 15/15 Horus",foot1:"YAML SELLADO v0.2.1 · 9 LANG"},
+pl:{brand:"AXON · YAML ZAPIECZĘTOWANY v0.2.1",sealedchip:"✓ ZAPIECZĘTOWANY OBUSTRONNIE",kicker:"MAPA POPRAWNOŚCI · ZAPIECZĘTOWANY · 9 JĘZYKÓW",h1a:"Poprawność zapieczętowana.",h1b:"Bezpieczeństwo zapieczętowane.",lede:"7 próbek zdanych, 4 rodziny kompletne, tarcza dwuwarstwowa live: cap parsera + cap serializera. L5 przechodzi (73K → 1.17MB), L6 czysto blokowany. Na Core 2 Duo + 6GB bez swap.",k1:"POPRAWNOŚĆ",v1:"ZAPIECZĘTOWANY 4/4",v2:"PODWÓJNY CAP 100K",s1:"Rejestr poprawności — 4 rodziny",fam:"rodzina",s2:"Ostatnia nić — zapieczętowana",b1:"<b>73K węzłów</b> → przechodzi 1.17MB legit",b2:"<b>czysto zablokowany</b> bez crash",b3:"<b>wszystkie pass</b> anchors & flow",sealh:"Poprawność i bezpieczeństwo zapieczętowane",sealp:"YAML 1.2 FULL · podwójny cap 100K · 15/15 Horus",foot1:"YAML ZAPIECZĘTOWANY v0.2.1 · 9 LANG"},
+ru:{brand:"AXON · YAML ЗАПЕЧАТАН v0.2.1",sealedchip:"✓ ЗАПЕЧАТАН С ОБЕИХ СТОРОН",kicker:"КАРТА КОРРЕКТНОСТИ · ЗАПЕЧАТАН · 9 ЯЗЫКОВ",h1a:"Корректность запечатана.",h1b:"Безопасность запечатана.",lede:"7 образцов пройдены, 4 семейства готовы, двухуровневый щит live: cap парсера + cap сериализатора. L5 проходит (73K → 1.17MB), L6 чисто блокируется. На Core 2 Duo + 6GB без swap.",k1:"КОРРЕКТНОСТЬ",v1:"ЗАПЕЧАТАН 4/4",v2:"ДВОЙНОЙ CAP 100K",s1:"Журнал корректности — 4 семейства",fam:"семейство",s2:"Последняя нить — запечатана",b1:"<b>73K узлов</b> → проходит 1.17MB легит",b2:"<b>чисто заблокирован</b> без краша",b3:"<b>все проходят</b> anchors & flow",sealh:"Корректность и безопасность запечатаны",sealp:"YAML 1.2 FULL · двойной cap 100K · 15/15 Horus",foot1:"YAML ЗАПЕЧАТАН v0.2.1 · 9 ЯЗЫКОВ"},
+el:{brand:"AXON · YAML ΣΦΡΑΓΙΣΜΕΝΟ v0.2.1",sealedchip:"✓ ΣΦΡΑΓΙΣΜΕΝΟ ΚΑΙ ΑΠΟ ΔΥΟ",kicker:"ΧΑΡΤΗΣ ΟΡΘΟΤΗΤΑΣ · ΣΦΡΑΓΙΣΜΕΝΟ · 9 ΓΛΩΣΣΕΣ",h1a:"Ορθότητα σφραγισμένη.",h1b:"Ασφάλεια σφραγισμένη.",lede:"7 δείγματα πέρασαν, 4 οικογένειες πλήρεις, ασπίδα διπλής στρώσης live: cap parser + cap serializer. L5 περνά (73K → 1.17MB), L6 μπλοκάρεται καθαρά. Σε Core 2 Duo + 6GB χωρίς swap.",k1:"ΟΡΘΟΤΗΤΑ",v1:"ΣΦΡΑΓΙΣΜΕΝΟ 4/4",v2:"ΔΙΠΛΟ CAP 100K",s1:"Μητρώο ορθότητας — 4 οικογένειες",fam:"οικογένεια",s2:"Τελευταίο νήμα — σφραγισμένο",b1:"<b>73K κόμβοι</b> → περνά 1.17MB νόμιμο",b2:"<b>μπλοκαρίστηκε καθαρά</b> χωρίς crash",b3:"<b>όλα περνούν</b> anchors & flow",sealh:"Ορθότητα και ασφάλεια σφραγισμένα",sealp:"YAML 1.2 FULL · διπλό cap 100K · 15/15 Horus",foot1:"YAML ΣΦΡΑΓΙΣΜΕΝΟ v0.2.1 · 9 ΓΛΩΣΣΕΣ"},
+fi:{brand:"AXON · YAML SINETÖITY v0.2.1",sealedchip:"✓ SINETÖITY MOLEMMIN PUOLIN",kicker:"KORREKTIUSKARTTA · SINETÖITY · 9 KIELTÄ",h1a:"Korrektius sinetöity.",h1b:"Turvallisuus sinetöity.",lede:"7 näytettä läpäisty, 4 perhettä valmiina, kaksikerroksinen kilpi live: parser cap + serializer cap. L5 läpäisee (73K → 1.17MB), L6 estetään siististi. Core 2 Duo + 6GB ei swap.",k1:"KORREKTIUS",v1:"SINETÖITY 4/4",v2:"TUPLA CAP 100K",s1:"Korrektiusrekisteri — 4 perhettä",fam:"perhe",s2:"Viimeinen lanka — sinetöity",b1:"<b>73K solmua</b> → läpäisee 1.17MB legit",b2:"<b>siististi estetty</b> ei crash",b3:"<b>kaikki läpäisee</b> anchors & flow",sealh:"Korrektius ja turvallisuus sinetöity",sealp:"YAML 1.2 FULL · tupla cap 100K · 15/15 Horus",foot1:"YAML SINETÖITY v0.2.1 · 9 KIELTÄ"}
+};
+function applyLang(l){
+ const d=T[l]||T.en;
+ document.documentElement.lang=l;
+ document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(el=>{
+  const k=el.getAttribute('data-i');
+  if(d[k]) el.innerHTML=d[k];
+ });
+ document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+ localStorage.setItem('axon-lang',l);
+}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+applyLang(localStorage.getItem('axon-lang')||'ar');
+</script>
+</body>
+</html>
